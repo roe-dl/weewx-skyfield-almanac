@@ -2253,10 +2253,7 @@ class SkyfieldService(StdService):
         )
         if not os.path.isdir(path):
             # The SQLITE_ROOT directory does not exist.
-            if os.path.basename(os.path.dirname(path))=='weewx_data':
-                path = os.path.dirname(path)
-            else:
-                os.mkdir(path)
+            os.mkdir(path)
         path = os.path.join(path,'skyfield')
         if not os.path.isdir(path): os.mkdir(path)
         self.path = path
