@@ -125,9 +125,15 @@ class SkyfieldInstaller(ExtensionInstaller):
             if data_dir:
                 data_dir = os.path.join(
                     engine.root_dict.get('WEEWX_ROOT','.'),
-                    data_dir,
-                    'skyfield'
+                    data_dir
                 )
+                if not os.path.isdir(data_dir):
+                    # SQLITE_ROOT does not exist
+                    if os.path.basename(os.path.dirname(data_dir))=='weewx_data':
+                        data_dir = os.path.dirname(data_dir)
+                    else:
+                        os.mkdir(data_dir)
+                data_dir = os.path.join(data_dir, 'skyfield')
                 if not os.path.isdir(data_dir): 
                     os.mkdir(data_dir)
                     if uid==0:

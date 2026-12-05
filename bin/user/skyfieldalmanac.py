@@ -2249,9 +2249,15 @@ class SkyfieldService(StdService):
         sqlite_root = config_dict.get('DatabaseTypes',configobj.ConfigObj(interpolation=False)).get('SQLite',configobj.ConfigObj(interpolation=False)).get('SQLITE_ROOT','.')
         path = os.path.join(
             config_dict.get('WEEWX_ROOT','.'),
-            sqlite_root,
-            'skyfield'
+            sqlite_root
         )
+        if not os.path.isdir(path):
+            # The SQLITE_ROOT directory does not exist.
+            if os.path.basename(os.path.dirname(path))=='weewx_data':
+                path = os.path.dirname(path)
+            else:
+                os.mkdir(path)
+        path = os.path.join(path,'skyfield')
         if not os.path.isdir(path): os.mkdir(path)
         self.path = path
         self.default_almanac = None
